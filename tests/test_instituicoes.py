@@ -40,3 +40,11 @@ def test_update_instituicao(client):
 
     assert response.status_code == 200
     assert response.json['nome'] == "Novo Nome"
+
+def test_delete_instituicao(client):
+    """Teste de remoção (DELETE)"""
+    client.post('/instituicoes', json={"codigo": "999", "nome": "Eliminar"})
+
+    response = client.delete('/instituicoes/999')
+    assert response.status_code == 200
+    assert "removida com sucesso" in response.json['mensagem']
