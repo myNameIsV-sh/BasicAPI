@@ -5,7 +5,19 @@ from models.User import User
 app = Flask(__name__)
 
 # Banco de dados temporário
-users_db = []
+# Banco de dados temporário populado com 10 usuários
+users_db = [
+    User(1, "Ana Souza", "111.222.333-44", "15/05/1985"),
+    User(2, "Bruno Carvalho", "222.333.444-55", "20/03/1992"),
+    User(3, "Carla Peixoto", "333.444.555-66", "10/12/1978"),
+    User(4, "Diego Oliveira", "444.555.666-77", "05/07/1995"),
+    User(5, "Elena Martins", "555.666.777-88", "22/01/1988"),
+    User(6, "Fabio Santos", "666.777.888-99", "30/08/1990"),
+    User(7, "Gisele Ramos", "777.888.999-00", "12/11/1982"),
+    User(8, "Henrique Lima", "888.999.000-11", "18/04/2001"),
+    User(9, "Isabela Costa", "999.000.111-22", "25/09/1997"),
+    User(10, "João Ferreira", "000.111.222-33", "03/06/1980")
+]
 
 @app.get('/users')
 def get_users():
