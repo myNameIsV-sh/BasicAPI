@@ -1,5 +1,5 @@
 class User:
-    _id: int
+    id: int
     nome: str
     cpf: str
     nascimento: str
