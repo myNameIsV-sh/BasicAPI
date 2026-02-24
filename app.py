@@ -116,5 +116,24 @@ def get_instituicao(codigo):
     return jsonify(instituicao_encontrada.to_dict()), 200
 
 
+@app.post('/instituicoes')
+def create_instituicao():
+    data = request.get_json()
+
+    nova_inst = InstituicaoEnsino(
+        codigo=data.get('codigo'),
+        nome=data.get('nome'),
+        co_uf=data.get('co_uf'),
+        co_municipio=data.get('co_municipio'),
+        qt_mat_bas=data.get('qt_mat_bas'),
+        qt_mat_prof=data.get('qt_mat_prof'),
+        qt_mat_eja=data.get('qt_mat_eja'),
+        qt_mat_esp=data.get('qt_mat_esp')
+    )
+
+    instituicoes_db.append(nova_inst)
+    return jsonify(nova_inst.to_dict()), 201
+
+
 if __name__ == '__main__':
     app.run(debug=True)
