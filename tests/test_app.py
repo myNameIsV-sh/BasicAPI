@@ -5,3 +5,11 @@ def test_create_user(client):
 
     assert res.status_code == 201
     assert res.json['nome'] == "Neymar"
+
+def test_get_users(client):
+    """GET: Listar todos"""
+    client.post('/users', json={"nome": "Admin", "cpf": "0", "nascimento": "0"})
+    res = client.get('/users')
+
+    assert res.status_code == 200
+    assert len(res.json) == 1
