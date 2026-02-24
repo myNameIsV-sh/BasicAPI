@@ -134,6 +134,30 @@ def create_instituicao():
     instituicoes_db.append(nova_inst)
     return jsonify(nova_inst.to_dict()), 201
 
+@app.put('/instituicoes/<string:codigo>')
+def update_instituicao(codigo):
+    data = request.get_json()
+    instituicao_encontrada = None
+
+    for inst in instituicoes_db:
+        if inst.codigo == codigo:
+            instituicao_encontrada = inst
+            break
+
+    if instituicao_encontrada is None:
+        return jsonify({"erro": "Instituição não encontrada"}), 404
+
+    # Sobrescreve os valores
+    instituicao_encontrada.nome = data.get('nome')
+    instituicao_encontrada.co_uf = data.get('co_uf')
+    instituicao_encontrada.co_municipio = data.get('co_municipio')
+    instituicao_encontrada.qt_mat_bas = data.get('qt_mat_bas')
+    instituicao_encontrada.qt_mat_prof = data.get('qt_mat_prof')
+    instituicao_encontrada.qt_mat_eja = data.get('qt_mat_eja')
+    instituicao_encontrada.qt_mat_esp = data.get('qt_mat_esp')
+
+    return jsonify(instituicao_encontrada.to_dict()), 200
+
 
 if __name__ == '__main__':
     app.run(debug=True)
