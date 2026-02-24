@@ -20,6 +20,23 @@ def get_user(user_id):
 
     return jsonify(usuario_encontrado.to_dict(), 200)
 
+@app.post('/users')
+def create_user():
+    data = request.get_json()
+
+    # Gerando o ID baseado no tamanho da lista + 1
+    novo_id = len(users_db) + 1
+
+    novo_usuario = User(
+        id=novo_id,
+        nome=data.get('nome'),
+        cpf=data.get('cpf'),
+        nascimento=data.get('nascimento')
+    )
+
+    users_db.append(novo_usuario)
+    return jsonify(novo_usuario.to_dict()), 201
+
 @app.delete('/users/<int:user_id>')
 def delete_user(user_id):
     usuario_para_remover = None
