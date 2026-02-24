@@ -158,6 +158,7 @@ def update_instituicao(codigo):
 
     return jsonify(instituicao_encontrada.to_dict()), 200
 
+@app.delete('/instituicoes/<string:codigo>')
 def delete_instituicao(codigo):
     instituicao_para_remover = None
     for inst in instituicoes_db:

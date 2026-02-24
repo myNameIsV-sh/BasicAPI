@@ -35,7 +35,15 @@ def test_update_instituicao(client):
     """Teste de atualização (PUT)"""
     client.post('/instituicoes', json={"codigo": "555", "nome": "Antigo"})
 
-    payload = {"nome": "Novo Nome", "co_uf": "25"}  # Inclua os outros campos conforme necessário
+    payload = {
+        "nome": "Novo Nome",
+        "co_uf": "25",
+        "co_municipio": "2502003",
+        "qt_mat_bas": 100,
+        "qt_mat_prof": 0,
+        "qt_mat_eja": 0,
+        "qt_mat_esp": 5
+    }
     response = client.put('/instituicoes/555', json=payload)
 
     assert response.status_code == 200
