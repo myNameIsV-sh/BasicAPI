@@ -21,3 +21,11 @@ def test_update_user(client):
 
     assert res.status_code == 200
     assert res.json['nome'] == "Novo"
+
+def test_delete_user(client):
+    """DELETE: Remover"""
+    client.post('/users', json={"nome": "Sair", "cpf": "0", "nascimento": "0"})
+    res = client.delete('/users/1')
+
+    assert res.status_code == 200
+    assert "sucesso" in res.json['mensagem']
