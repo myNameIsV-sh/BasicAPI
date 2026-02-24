@@ -102,7 +102,18 @@ instituicoes_db = [
 def get_instituicoes():
     return jsonify([i.to_dict() for i in instituicoes_db])
 
+@app.get('/instituicoes/<string:codigo>')
+def get_instituicao(codigo):
+    instituicao_encontrada = None
+    for inst in instituicoes_db:
+        if inst.codigo == codigo:
+            instituicao_encontrada = inst
+            break
 
+    if instituicao_encontrada is None:
+        return jsonify({"erro": "Instituição não encontrada"}), 404
+
+    return jsonify(instituicao_encontrada.to_dict()), 200
 
 
 if __name__ == '__main__':
