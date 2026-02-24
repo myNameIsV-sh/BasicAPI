@@ -158,6 +158,19 @@ def update_instituicao(codigo):
 
     return jsonify(instituicao_encontrada.to_dict()), 200
 
+def delete_instituicao(codigo):
+    instituicao_para_remover = None
+    for inst in instituicoes_db:
+        if inst.codigo == codigo:
+            instituicao_para_remover = inst
+            break
+
+    if instituicao_para_remover is None:
+        return jsonify({"erro": "Instituição não encontrada"}), 404
+
+    instituicoes_db.remove(instituicao_para_remover)
+    return jsonify({"mensagem": f"Instituição {codigo} removida com sucesso"}), 200
+
 
 if __name__ == '__main__':
     app.run(debug=True)
