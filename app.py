@@ -98,6 +98,11 @@ instituicoes_db = [
     InstituicaoEnsino("25001020", "ESCOLA RURAL MONTE ALEGRE", "25", "2501005", 45, 0, 15, 2)
 ]
 
+@app.get('/instituicoes')
+def get_instituicoes():
+    return jsonify([i.to_dict() for i in instituicoes_db])
+
+
 
 
 if __name__ == '__main__':
