@@ -13,3 +13,11 @@ def test_get_users(client):
 
     assert res.status_code == 200
     assert len(res.json) == 1
+
+def test_update_user(client):
+    """PUT: Atualizar"""
+    client.post('/users', json={"nome": "Antigo", "cpf": "1", "nascimento": "1"})
+    res = client.put('/users/1', json={"nome": "Novo", "cpf": "1", "nascimento": "1"})
+
+    assert res.status_code == 200
+    assert res.json['nome'] == "Novo"
