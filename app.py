@@ -19,3 +19,18 @@ def get_user(user_id):
         return jsonify({"erro": "Usuário não encontrado"}), 404
 
     return jsonify(usuario_encontrado.to_dict(), 200)
+
+@app.delete('/users/<int:user_id>')
+def delete_user(user_id):
+    usuario_para_remover = None
+
+    for user in users_db:
+        if user.id == user_id:
+            usuario_para_remover = user
+            break
+
+    if usuario_para_remover is None:
+        return jsonify({"erro": "Usuário não encontrado para exclusão"}), 404
+
+    users_db.remove(usuario_para_remover)
+    return jsonify({"mensagem": f"Usuário {user_id} removido com sucesso"}), 200
