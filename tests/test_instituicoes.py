@@ -13,3 +13,12 @@ def test_create_instituicao(client):
     response = client.post('/instituicoes', json=payload)
     assert response.status_code == 201
     assert response.json['codigo'] == "25000160"
+
+def test_get_instituicoes(client):
+    """Teste de listagem (GET)"""
+    # Cria uma instituição para garantir que a lista não está vazia
+    client.post('/instituicoes', json={"codigo": "1", "nome": "Escola A"})
+
+    response = client.get('/instituicoes')
+    assert response.status_code == 200
+    assert len(response.json) >= 1
