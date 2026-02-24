@@ -30,3 +30,13 @@ def test_get_instituicao_by_codigo(client):
     response = client.get('/instituicoes/2500')
     assert response.status_code == 200
     assert response.json['nome'] == "Escola Busca"
+
+def test_update_instituicao(client):
+    """Teste de atualização (PUT)"""
+    client.post('/instituicoes', json={"codigo": "555", "nome": "Antigo"})
+
+    payload = {"nome": "Novo Nome", "co_uf": "25"}  # Inclua os outros campos conforme necessário
+    response = client.put('/instituicoes/555', json=payload)
+
+    assert response.status_code == 200
+    assert response.json['nome'] == "Novo Nome"
