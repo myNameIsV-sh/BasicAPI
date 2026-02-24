@@ -1,6 +1,7 @@
 from flask import Flask, jsonify, request
 
 from models.User import User
+from models.InstituicaoEnsino import InstituicaoEnsino
 
 app = Flask(__name__)
 
@@ -83,6 +84,21 @@ def delete_user(user_id):
 
     users_db.remove(usuario_para_remover)
     return jsonify({"mensagem": f"Usuário {user_id} removido com sucesso"}), 200
+
+instituicoes_db = [
+    InstituicaoEnsino("25000160", "ESCOLA MEIF PROFESSOR RAIMUNDO SEVERINO ANDRADE", "25", "2502003", 177, 0, 0, 8),
+    InstituicaoEnsino("25000210", "COLEGIO ESTADUAL DA PRATA", "25", "2507507", 850, 120, 45, 15),
+    InstituicaoEnsino("25000345", "ESCOLA MUNICIPAL DONA LOURDES", "25", "2504009", 320, 0, 0, 10),
+    InstituicaoEnsino("25000480", "CENTRO DE ENSINO TECNICO DA PARAIBA", "25", "2507507", 0, 500, 200, 5),
+    InstituicaoEnsino("25000590", "ESCOLA EMEF SANTA ROSA", "25", "2501005", 145, 0, 30, 4),
+    InstituicaoEnsino("25000620", "INSTITUTO EDUCACIONAL PASSO A PASSO", "25", "2502003", 210, 0, 0, 12),
+    InstituicaoEnsino("25000730", "ESCOLA ESTADUAL DOUTOR JOSE LINS", "25", "2503001", 600, 80, 110, 20),
+    InstituicaoEnsino("25000855", "EMEF PROFESSORA MARIA DO CARMO", "25", "2507507", 430, 0, 0, 18),
+    InstituicaoEnsino("25000910", "COLEGIO MILITAR TIRADENTES", "25", "2502003", 950, 0, 0, 25),
+    InstituicaoEnsino("25001020", "ESCOLA RURAL MONTE ALEGRE", "25", "2501005", 45, 0, 15, 2)
+]
+
+
 
 if __name__ == '__main__':
     app.run(debug=True)
