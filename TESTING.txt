@@ -1,0 +1,85 @@
+============================================================
+GUIA DE TESTES DA API (INSOMNIA / POSTMAN)
+============================================================
+
+Este documento contém os endpoints e payloads para testar as
+funcionalidades de Usuários e Instituições de Ensino.
+
+Servidor Local: http://127.0.0.1:5000
+
+------------------------------------------------------------
+1. ENTIDADE: USERS
+------------------------------------------------------------
+
+[GET] Listar Todos
+URL: http://127.0.0.1:5000/users
+
+[GET] Buscar Usuário Específico
+URL: http://127.0.0.1:5000/users/1
+
+[POST] Criar Novo Usuário
+URL: http://127.0.0.1:5000/users
+Body (JSON):
+{
+  "nome": "Neymar Junior",
+  "cpf": "010.010.010-10",
+  "nascimento": "05/02/1992"
+}
+
+[PUT] Atualizar Usuário
+URL: http://127.0.0.1:5000/users/1
+Body (JSON):
+{
+  "nome": "Neymar Junior Atualizado",
+  "cpf": "010.010.010-10",
+  "nascimento": "05/02/1992"
+}
+
+[DELETE] Remover Usuário
+URL: http://127.0.0.1:5000/users/1
+
+
+------------------------------------------------------------
+2. ENTIDADE: INSTITUIÇÕES
+------------------------------------------------------------
+
+[GET] Listar Todas
+URL: http://127.0.0.1:5000/instituicoes
+
+[GET] Buscar por Código
+URL: http://127.0.0.1:5000/instituicoes/25000160
+
+[POST] Criar Nova Instituição
+URL: http://127.0.0.1:5000/instituicoes
+Body (JSON):
+{
+  "codigo": "25000999",
+  "nome": "INSTITUTO DE TESTE AVANÇADO",
+  "co_uf": "25",
+  "co_municipio": "2507507",
+  "qt_mat_bas": 500,
+  "qt_mat_prof": 50,
+  "qt_mat_eja": 20,
+  "qt_mat_esp": 10
+}
+
+[PUT] Atualizar Instituição
+URL: http://127.0.0.1:5000/instituicoes/25000160
+Body (JSON):
+{
+  "nome": "INSTITUTO ATUALIZADO",
+  "co_uf": "25",
+  "co_municipio": "2507507",
+  "qt_mat_bas": 600,
+  "qt_mat_prof": 60,
+  "qt_mat_eja": 30,
+  "qt_mat_esp": 15
+}
+
+[DELETE] Remover Instituição
+URL: http://127.0.0.1:5000/instituicoes/25000160
+
+============================================================
+Nota: Como o banco de dados é volátil (em memória), os dados
+serão resetados toda vez que o servidor for reiniciado.
+============================================================
