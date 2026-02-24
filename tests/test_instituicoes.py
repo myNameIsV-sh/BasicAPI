@@ -22,3 +22,11 @@ def test_get_instituicoes(client):
     response = client.get('/instituicoes')
     assert response.status_code == 200
     assert len(response.json) >= 1
+
+def test_get_instituicao_by_codigo(client):
+    """Teste de busca por código (GET)"""
+    client.post('/instituicoes', json={"codigo": "2500", "nome": "Escola Busca"})
+
+    response = client.get('/instituicoes/2500')
+    assert response.status_code == 200
+    assert response.json['nome'] == "Escola Busca"
