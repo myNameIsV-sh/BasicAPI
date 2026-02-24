@@ -5,3 +5,17 @@ app = Flask(__name__)
 @app.get('/users')
 def get_users():
     return jsonify([u.to_dict() for u in users_db])
+
+@app.get('/users/<int:user_id>')
+def get_user(user_id):
+    usuario_encontrado = None
+
+    for user in users_db:
+        if user.id == user_id:
+            usuario_encontrado = user
+            break
+
+    if usuario_encontrado is None:
+        return jsonify({"erro": "Usuário não encontrado"}), 404
+
+    return jsonify(usuario_encontrado.to_dict(), 200)
